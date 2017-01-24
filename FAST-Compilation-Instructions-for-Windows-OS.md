@@ -108,6 +108,46 @@
 
    Grab a cup of coffee as this takes a while on Cygwin. Once the compilation is completed, the `OpenFAST` executable is present in `OpenFAST/build/glue-codes/fast/openfast.exe`  
 
+7. Test the executable
+
+   ```
+   $ glue-codes/fast/openfast.exe -h
+   
+    **************************************************************************************************
+    FAST (v8.17.00a-bjj, 27-Aug-2016)
+   
+    Copyright (C) 2016 National Renewable Energy Laboratory
+   
+    This program comes with ABSOLUTELY NO WARRANTY. See the "license.txt" file distributed with this
+    software for details.
+    **************************************************************************************************
+   
+     Running FAST (v8.17.00a-bjj, 27-Aug-2016), compiled as a 64-bit application using double
+     precision
+     linked with NWTC Subroutine Library (v2.11.00, 12-Nov-2016)
+   
+   
+     Syntax is:
+   
+        FAST_x64.exe [-h] <InputFile>
+   
+     where:
+   
+        -h generates this help message.
+        <InputFile> is the name of the required primary input file.
+   
+     Note: values enclosed in square brackets [] are optional. Do not enter the brackets.
+   
+   
+    FAST_InitializeAll:The required input file was not specified on the command line.
+   
+    FAST encountered an error during module initialization.
+     Simulation error level: FATAL ERROR
+   
+     Aborting FAST.
+   ```
+ 
+
 ## Other tips
 
 * You can specify an installation location during your `cmake` process so that the executable, libraries, and headers (e.g., `MAP` and `OpenFOAM` headers) are installed in a common location that you can use to update your environment variables.

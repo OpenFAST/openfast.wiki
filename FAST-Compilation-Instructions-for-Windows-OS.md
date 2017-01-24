@@ -1,0 +1,122 @@
+# Windows Installation with Cygwin 64-bit
+
+## Installing prerequisites
+
+1. Download and install [Cygwin 64-bit](https://cygwin.com/setup-x86_64.exe). You will need to `Run as Administrator` to complete the installation process. 
+
+   * Choose `Install from internet`
+   * Choose the default install location 
+   * Choose the default package download location
+   * Choose `Direct connection`
+   * Choose `http://www.gtlib.gatech.edu` as the download site
+   * See next step for `select packages`. Alternately, you can skip this step and run `setup-x86_64.exe` anytime later to select and install required software. 
+
+2. Select packages necessary for compiling `OpenFAST` 
+
+   * Choose `Category` view, we will be installing packages from `Devel` and `Math`
+   * From `Devel` mark the following packages for installation
+     - `cmake`
+     - `cmake-doc`
+     - `cmake-gui`
+     - `cygwin-devel`
+     - `gcc-core`
+     - `gcc-fortran`
+     - `gcc-g++`
+     - `git`
+     - `make`
+     - `makedepend`
+   * From `Math` mark the following packages for installation 
+     - `liblapack-devel`
+     - `libopenblas`
+   * Click `Next` and accept all additional packages that the setup process requests to install to satisfy dependencies
+
+3. It is *recommended* that you reboot the machine after installing `Cygwin` and all the necessary packages. 
+
+# Compiling OpenFAST 
+
+1. Open `Cygwin64 Terminal` from the `Start` menu
+
+2. Create a directory where you will clone OpenFAST repository (change `code` to your preferred name) 
+  
+   ```
+   mkdir code 
+   cd code 
+   ```
+
+3. Clone the OpenFAST repository
+
+   ```
+   git clone https://github.com/OpenFAST/OpenFAST.git
+   ```
+
+   This will create a directory called `OpenFAST` within the `code` directory. 
+
+4. Create a build directory 
+
+   ```
+   cd OpenFAST
+   mkdir build
+   cd build
+   ```
+
+5. Run `cmake`. Note that this step is necessary only if you change compiler settings, or add new files to any of the `CMakeLists.txt`. Modification of `.f90` files do not require you to run `cmake` again, just re-run `make` command (see next item) to recompile with latest source code modifications. 
+
+   ```
+   FC=gfortran cmake ../
+   ```
+
+   Sample output is shown below: 
+   ```
+   $ FC=gfortran cmake ../
+   -- The Fortran compiler identification is GNU 5.4.0
+   -- The C compiler identification is GNU 5.4.0
+   -- Check for working Fortran compiler: /usr/bin/gfortran.exe
+   -- Check for working Fortran compiler: /usr/bin/gfortran.exe  -- works
+   -- Detecting Fortran compiler ABI info
+   -- Detecting Fortran compiler ABI info - done
+   -- Checking whether /usr/bin/gfortran.exe supports Fortran 90
+   -- Checking whether /usr/bin/gfortran.exe supports Fortran 90 -- yes
+   -- Check for working C compiler: /usr/bin/cc
+   -- Check for working C compiler: /usr/bin/cc -- works
+   -- Detecting C compiler ABI info
+   -- Detecting C compiler ABI info - done
+   -- Detecting C compile features
+   -- Detecting C compile features - done
+   -- Looking for Fortran sgemm
+   -- Looking for Fortran sgemm - found
+   -- Looking for pthread.h
+   -- Looking for pthread.h - found
+   -- Looking for pthread_create
+   -- Looking for pthread_create - found
+   -- Found Threads: TRUE
+   -- A library with BLAS API found.
+   -- A library with BLAS API found.
+   -- Looking for Fortran cheev
+   -- Looking for Fortran cheev - found
+   -- A library with LAPACK API found.
+   -- Setting system file as: src/SysGnuLinux.f90
+   -- Configuring done
+   -- Generating done
+   -- Build files have been written to: /home/sanantha/code/OpenFAST/build
+   ```   
+
+6. Compile `OpenFAST`
+
+   ```
+   make
+   ```
+
+   Grab a cup of coffee as this takes a while on Cygwin. Once the compilation is completed, the `OpenFAST` executable is present in `OpenFAST/build/glue-codes/fast/openfast.exe`  
+
+## Other tips
+
+* You can specify an installation location during your `cmake` process so that the executable, libraries, and headers (e.g., `MAP` and `OpenFOAM` headers) are installed in a common location that you can use to update your environment variables.
+
+  ```
+  mkdir -p ~/software # 1. Create an installation location 
+  FC=gfortran cmake -DCMAKE_INSTALL_PATH:PATH=$HOME/software .. 
+  ```
+ 
+  With this step, you can execute `make install` after `make` (see step 6 above). Now the `openfast.exe` and other executables (e.g., `aerodyn.exe`) are available in `~/software/bin/` directory. 
+
+* If you desire to be able to run `openfast.exe` from the `cmd` window, then you must add the `C:\cygwin64\lib\lapack` and `C:\cygwin64\home\<USERNAME>\software\bin` to your `%PATH%` variable in environment setting. Replace `<USERNAME>` with your account name on windows system. 

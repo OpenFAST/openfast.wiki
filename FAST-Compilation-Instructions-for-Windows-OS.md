@@ -113,10 +113,21 @@
 * You can specify an installation location during your `cmake` process so that the executable, libraries, and headers (e.g., `MAP` and `OpenFOAM` headers) are installed in a common location that you can use to update your environment variables.
 
   ```
-  mkdir -p ~/software # 1. Create an installation location 
+  # 1. Create an installation location 
+  mkdir -p ~/software 
+
+  # 2. Instruct CMake to use the custom install location
   FC=gfortran cmake -DCMAKE_INSTALL_PREFIX:PATH=$HOME/software ../ 
+
+  # 3. Compile OpenFAST executable
+  make 
+
+  # 4. Install OpenFAST to custom install location
+  make install
   ```
  
   With this step, you can execute `make install` after `make` (see step 6 above). Now the `openfast.exe` and other executables (e.g., `aerodyn.exe`) are available in `~/software/bin/` directory. 
 
 * If you desire to be able to run `openfast.exe` from the `cmd` window, then you must add the `C:\cygwin64\lib\lapack` and `C:\cygwin64\home\<USERNAME>\software\bin` to your `%PATH%` variable in environment setting. Replace `<USERNAME>` with your account name on windows system. 
+
+* In addition to `openfast.exe`, the current CMake setup also allows the user to compile other executables or libraries without compiling the entire codebase. Use `make help` to see what targets are available and then do `make <TARGET>` to choose your desired target. For example, `make aerodyn` will compile only the `aerodyn.exe` executable and its dependencies without compiling the remaining targets. 

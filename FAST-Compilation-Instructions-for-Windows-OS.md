@@ -114,7 +114,7 @@
 
   ```
   mkdir -p ~/software # 1. Create an installation location 
-  FC=gfortran cmake -DCMAKE_INSTALL_PATH:PATH=$HOME/software .. 
+  FC=gfortran cmake -DCMAKE_INSTALL_PREFIX:PATH=$HOME/software .. 
   ```
  
   With this step, you can execute `make install` after `make` (see step 6 above). Now the `openfast.exe` and other executables (e.g., `aerodyn.exe`) are available in `~/software/bin/` directory. 

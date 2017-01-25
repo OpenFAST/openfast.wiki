@@ -11,7 +11,7 @@
    * Choose `http://www.gtlib.gatech.edu` as the download site
    * See next step for `select packages`. Alternately, you can skip this step and run `setup-x86_64.exe` anytime later to select and install required software. 
 
-2. Select packages necessary for compiling `OpenFAST` 
+2. Select packages necessary for compiling `OpenFAST`. Choose `binary` packages and not the source option. 
 
    * Choose `Category` view, we will be installing packages from `Devel` and `Math`
    * From `Devel` mark the following packages for installation

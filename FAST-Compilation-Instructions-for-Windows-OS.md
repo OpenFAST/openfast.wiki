@@ -168,9 +168,9 @@
      Aborting FAST.
    ```
 
-# Building the documentation locally
+# Building the Documentation Locally
 
-1. If you have already builT OpenFAST using the steps outlined above, cd into your build folder, if not, perform steps 1-4 from the Compiling OpenFAST section of this document before proceeding.
+1. If you have already built OpenFAST using the steps outlined above, cd into your build folder, if not, perform steps 1-4 from the Compiling OpenFAST section of this document before proceeding.
 
 2. Build the documentation.
 

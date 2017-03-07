@@ -168,13 +168,11 @@
      Aborting FAST.
    ```
 # Building the documentation locally
-1. If you have already build OpenFAST using the steps outlined above, cd into your build folder, if not, perform steps 1-4 from the Compiling OpenFAST section of this document before proceeding.
+1. If you have already builT OpenFAST using the steps outlined above, cd into your build folder, if not, perform steps 1-4 from the Compiling OpenFAST section of this document before proceeding.
 2. Build the documentation.
-
    ```
    FC=gfortran cmake -DBUILD_DOCUMENTATION:BOOL=0N ../
    ```
-
 ## Other tips
 
 * You can specify an installation location during your `cmake` process so that the executable, libraries, and headers (e.g., `MAP` and `OpenFOAM` headers) are installed in a common location that you can use to update your environment variables.

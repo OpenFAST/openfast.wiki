@@ -19,19 +19,40 @@
      - `cmake-doc`
      - `cmake-gui`
      - `cygwin-devel`
+     - `doxygen`
      - `gcc-core`
      - `gcc-fortran`
      - `gcc-g++`
      - `git`
+     - `graphviz`
      - `make`
      - `makedepend`
    * From `Math` mark the following packages for installation 
      - `liblapack-devel`
      - `libopenblas`
+   * From `Python` mark the following packages for installation
+     - `python-devel`
+     - `python-setuptools`
    * Click `Next` and accept all additional packages that the setup process requests to install to satisfy dependencies
 
 3. It is *recommended* that you reboot the machine after installing `Cygwin` and all the necessary packages. 
-
+# Configuring your Cygwin64 environment
+1. Open `Cygwin64 Terminal` from the `Start` menu
+2. Install pip
+  
+   ```
+   easy_install-2.7 pip 
+   ```
+3. Install version 2.1.9 of pyparsing
+  
+   ```
+   pip install pyparsing==2.1.9
+   ```
+4. Install Sphinx-related packages
+  
+   ```
+   pip install -U sphinx sphinxcontrib-doxylink sphinxcontrib-bibtex sphinx_rtd_theme
+   ```
 # Compiling OpenFAST 
 
 1. Open `Cygwin64 Terminal` from the `Start` menu
@@ -146,7 +167,13 @@
    
      Aborting FAST.
    ```
- 
+# Building the documentation locally
+1. If you have already build OpenFAST using the steps outlined above, cd into your build folder, if not, perform steps 1-4 from the Compiling OpenFAST section of this document before proceeding.
+2. Build the documentation.
+
+   ```
+   FC=gfortran cmake -DBUILD_DOCUMENTATION:BOOL=0N ../
+   ```
 
 ## Other tips
 
@@ -171,3 +198,4 @@
 * If you desire to be able to run `openfast.exe` from the `cmd` window, then you must add the `C:\cygwin64\lib\lapack` and `C:\cygwin64\home\<USERNAME>\software\bin` to your `%PATH%` variable in environment setting. Replace `<USERNAME>` with your account name on windows system. 
 
 * In addition to `openfast.exe`, the current CMake setup also allows the user to compile other executables or libraries without compiling the entire codebase. Use `make help` to see what targets are available and then do `make <TARGET>` to choose your desired target. For example, `make aerodyn` will compile only the `aerodyn.exe` executable and its dependencies without compiling the remaining targets. 
+

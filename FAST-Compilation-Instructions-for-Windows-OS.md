@@ -175,7 +175,7 @@
 
 1. If you have already built OpenFAST using the steps outlined above, cd into your build folder, if not, perform steps 1-4 from the Compiling OpenFAST section of this document before proceeding.
 
-2. Build the documentation.
+2. Build the documentation. Output will be in html-format and with the index file at: `build/html/index.html`
 
    ```
    FC=gfortran cmake -DBUILD_DOCUMENTATION:BOOL=0N ../

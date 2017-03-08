@@ -36,6 +36,7 @@
    * Click `Next` and accept all additional packages that the setup process requests to install to satisfy dependencies
 
 3. It is *recommended* that you reboot the machine after installing `Cygwin` and all the necessary packages. 
+
 # Configuring your Cygwin64 environment
 
 1. Open `Cygwin64 Terminal` from the `Start` menu

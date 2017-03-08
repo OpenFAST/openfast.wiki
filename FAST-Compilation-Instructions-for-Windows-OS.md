@@ -37,6 +37,7 @@
 
 3. It is *recommended* that you reboot the machine after installing `Cygwin` and all the necessary packages. 
 # Configuring your Cygwin64 environment
+
 1. Open `Cygwin64 Terminal` from the `Start` menu
 2. Install pip
   
@@ -177,6 +178,7 @@
 
    ```
    FC=gfortran cmake -DBUILD_DOCUMENTATION:BOOL=0N ../
+   make docs
    ```
 
 ## Other tips
